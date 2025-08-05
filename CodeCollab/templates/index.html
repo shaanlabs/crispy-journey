@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programming Knowledge Hub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+</head>
+<body>
+  <!-- Header Section -->
+  <header class="bg-dark text-white text-center py-4">
+    <h1>Programming Knowledge Hub</h1>
+    <p class="lead">Discover, Learn, and Grow Your Coding Skills</p>
+  </header>
+
+  <!-- Add Login Section -->
+  <div class="container mt-4">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="text-center">Login/Register</h4>
+            <input type="text" id="username" class="form-control mb-3" placeholder="Enter username">
+            <button id="loginBtn" class="btn btn-primary w-100">Start Learning</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content Section -->
+  <div class="container my-5" id="courseContent" style="display: none;">
+    <!-- Row 1: Image + Text -->
+    <div class="row align-items-center content-row">
+      <div class="col-md-6">
+        <img src="assets/1.png" alt="Programming Image 1" class="img-fluid rounded shadow">
+      </div>
+      <div class="col-md-6">
+        <h3>Learn the Basics</h3>
+        <p>Understanding the fundamentals is key to mastering any programming language. Start with simple concepts and build your foundation strong!</p>
+      </div>
+    </div>
+
+    <!-- Row 2: Text + Image -->
+    <div class="row align-items-center content-row">
+      <div class="col-md-6 order-md-2">
+        <img src="assets/2.png" alt="Programming Image 2" class="img-fluid rounded shadow">
+      </div>
+      <div class="col-md-6 order-md-1">
+        <h3>Understand Algorithms</h3>
+        <p>Algorithms are the heart of programming. Practice sorting, searching, and dynamic programming to solve real-world problems efficiently.</p>
+      </div>
+    </div>
+
+    <!-- Row 3: Image + Text -->
+    <div class="row align-items-center content-row">
+      <div class="col-md-6">
+        <img src="assets/3.png" alt="Programming Image 3" class="img-fluid rounded shadow">
+      </div>
+      <div class="col-md-6">
+        <h3>Master Debugging</h3>
+        <p>Debugging is a skill every programmer needs. Learn to use debugging tools and strategies to quickly identify and fix bugs in your code.</p>
+      </div>
+    </div>
+
+    <!-- Row 4: Text + Image -->
+    <div class="row align-items-center content-row">
+      <div class="col-md-6 order-md-2">
+        <img src="assets/4.png" alt="Programming Image 4" class="img-fluid rounded shadow">
+      </div>
+      <div class="col-md-6 order-md-1">
+        <h3>Explore New Technologies</h3>
+        <p>Stay updated with the latest trends in programming, from AI to blockchain. Experiment with new tools and libraries to expand your knowledge.</p>
+      </div>
+    </div>
+
+    <div class="progress-tracker mt-4">
+      <h4>Your Progress</h4>
+      <div class="progress">
+        <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Assistant Section -->
+  <div class="container my-5">
+    <div class="card">
+      <div class="card-body">
+        <h3>AI Learning Assistant</h3>
+        
+        <!-- Roadmap Generator -->
+        <div class="mb-4">
+          <h5>Generate Learning Roadmap</h5>
+          <div class="input-group">
+            <input type="text" id="topicInput" class="form-control" placeholder="Enter topic (e.g., Python, JavaScript)">
+            <select id="levelSelect" class="form-select">
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+            <button class="btn btn-primary" id="generateRoadmap">Generate Roadmap</button>
+          </div>
+          <div id="roadmapResult" class="mt-3"></div>
+        </div>
+        
+        <!-- AI Help Section -->
+        <div class="mb-4">
+          <h5>Ask for Help</h5>
+          <textarea id="questionInput" class="form-control mb-2" rows="3" placeholder="Ask your programming question..."></textarea>
+          <button class="btn btn-success" id="askQuestion">Get Help</button>
+          <div id="answerResult" class="mt-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Code Execution Environment -->
+  <div class="container my-5">
+    <div class="card">
+      <div class="card-body">
+        <h3>Interactive Code Environment</h3>
+        <div class="row">
+          <div class="col-md-8">
+            <div id="editor" style="height: 300px;"></div>
+          </div>
+          <div class="col-md-4">
+            <select id="languageSelect" class="form-select mb-2">
+              <option value="python">Python</option>
+              <option value="javascript">JavaScript</option>
+              <option value="java">Java</option>
+            </select>
+            <button id="runCode" class="btn btn-primary">Run Code</button>
+            <div id="output" class="mt-3 p-2 bg-light"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Challenges Section -->
+  <div class="container my-5">
+    <div class="card">
+      <div class="card-body">
+        <h3>Coding Challenges</h3>
+        <div id="challengesList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievements Section -->
+  <div class="container my-5">
+    <div class="card">
+      <div class="card-body">
+        <h3>Your Achievements</h3>
+        <div class="row">
+          <div class="col-md-6">
+            <h5>Points: <span id="userPoints">0</span></h5>
+          </div>
+          <div class="col-md-6">
+            <div id="badgesList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="bg-dark text-white text-center py-3">
+    <p>&copy; 2024 Programming Knowledge Hub. All Rights Reserved.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

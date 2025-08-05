@@ -1,0 +1,45 @@
+/* General Styles */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+  
+  /* Header */
+  header {
+    animation: fadeIn 2s;
+  }
+  
+  /* Images */
+  .img-fluid {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .img-fluid:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Content Rows Animation */
+  .content-row {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-in-out;
+  }
+  
+  .content-row.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* Animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
